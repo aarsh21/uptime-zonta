@@ -1,42 +1,40 @@
-# sv
+# uptime-zonta
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Uptime monitoring app built with SvelteKit 2, Svelte 5, Bun, SQLite, and Drizzle ORM.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Local development
 
 ```sh
-# create a new project
-npx sv create my-app
+bun install
+cp .env.example .env
+bun dev
 ```
 
-To recreate this project with the same configuration:
+`DATABASE_URL` is required for any server or database work.
+
+## Quality gates
 
 ```sh
-# recreate this project
-bun x sv@0.13.0 create --template minimal --types ts --add prettier eslint vitest="usages:unit" tailwindcss="plugins:none" sveltekit-adapter="adapter:node" devtools-json drizzle="database:sqlite+sqlite:better-sqlite3" mcp="ide:other+setup:remote" --install bun uptime-zonta
+bun run check
+bun run lint
+bun test
+bun run build
 ```
 
-## Developing
+`bun run ci` runs the full verification pipeline locally.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Git hooks
+
+Husky is configured through `prepare` and installs:
+
+- `pre-commit`: `bun run check` and `bun run lint`
+- `pre-push`: `bun test` and `bun run build`
+
+## Database
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun run db:push
+bun run db:generate
+bun run db:migrate
+bun run db:studio
 ```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
