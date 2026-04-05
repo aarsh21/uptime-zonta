@@ -41,6 +41,22 @@ bun run db:migrate   # Run migrations
 bun run db:studio    # Open Drizzle Studio
 ```
 
+## **btca Research Tool**
+
+Use `btca ask` whenever you need documentation for these libraries.
+
+Available `btca` resources: `svelte`, `sveltekit`, `tailwindcss`, `vite`, `vitest`, `typescript`, `drizzle`, `better-sqlite3`, `shadcn-svelte`.
+
+Example usage:
+
+```bash
+# Ask about a specific resource
+btca ask -r svele -q "how does reactivity work in svelte ?"
+
+# Ask about multiple resources
+btca ask -r svelte -r sveltekit -q "how does layouting system work in Sveltekit"
+```
+
 ## Conventions
 
 - Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`) — not legacy `let` reactivity

@@ -1,0 +1,81 @@
+{
+	"$schema": "https://btca.dev/btca.schema.json",
+	"model": "gpt-5.4-mini",
+	"provider": "github-copilot",
+	"resources": [
+		{
+			"type": "git",
+			"name": "svelte",
+			"url": "https://github.com/sveltejs/svelte.dev",
+			"branch": "main",
+			"searchPath": "apps/svelte.dev/content",
+			"specialNotes": "This is the Svelte docs website repo, not the runtime repo. Focus on the markdown content under apps/svelte.dev/content when answering docs questions."
+		},
+		{
+			"type": "git",
+			"name": "sveltekit",
+			"url": "https://github.com/sveltejs/kit",
+			"branch": "main",
+			"searchPath": "documentation/docs",
+			"specialNotes": "Use the docs under documentation/docs for SvelteKit guidance. This repo also contains framework source, but docs answers should come from the documentation tree first."
+		},
+		{
+			"type": "git",
+			"name": "tailwindcss",
+			"url": "https://github.com/tailwindlabs/tailwindcss.com",
+			"branch": "main",
+			"searchPath": "src/docs",
+			"specialNotes": "This is the Tailwind CSS docs website repo. Prefer docs content in src/docs over framework implementation details."
+		},
+		{
+			"type": "git",
+			"name": "vite",
+			"url": "https://github.com/vitejs/vite",
+			"branch": "main",
+			"searchPath": "docs",
+			"specialNotes": "Focus on the Vite docs in the docs directory for setup, config, and build questions."
+		},
+		{
+			"type": "git",
+			"name": "vitest",
+			"url": "https://github.com/vitest-dev/vitest",
+			"branch": "main",
+			"searchPath": "docs",
+			"specialNotes": "Use the docs directory for Vitest usage, config, and API guidance."
+		},
+		{
+			"type": "git",
+			"name": "typescript",
+			"url": "https://github.com/microsoft/TypeScript-Website",
+			"branch": "v2",
+			"searchPath": "packages/documentation/copy/en",
+			"specialNotes": "This is the TypeScript website repo. Use the English documentation content under packages/documentation/copy/en instead of the compiler source repo."
+		},
+		{
+			"type": "git",
+			"name": "drizzle",
+			"url": "https://github.com/drizzle-team/drizzle-orm-docs",
+			"branch": "main",
+			"searchPath": "src/content/docs",
+			"specialNotes": "This is the Drizzle ORM documentation site repo. Prefer these docs over the main ORM source repo when answering schema, query, and migration questions."
+		},
+		{
+			"type": "git",
+			"name": "better-sqlite3",
+			"url": "https://github.com/WiseLibs/better-sqlite3",
+			"branch": "master",
+			"searchPath": "docs",
+			"specialNotes": "Focus on the docs directory for API, performance, and troubleshooting guidance for better-sqlite3."
+		},
+		{
+			"type": "git",
+			"name": "shadcn-svelte",
+			"url": "https://github.com/huntabyte/shadcn-svelte",
+			"branch": "main",
+			"searchPath": "docs/content",
+			"specialNotes": "This is the shadcn-svelte docs repo content. Prefer docs/content for component usage, CLI, theming, registry, and installation guidance."
+		}
+	],
+	"dataDirectory": ".btca"
+}
+
